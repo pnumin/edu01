@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리 땅 독도와 친해지는 첫 번째 걸음</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-blue: #0f172a;
+            --accent-blue: #2563eb;
+            --light-blue: #f0f9ff;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .hero-section {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1599839619722-39751411223d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        .card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active-tab::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent-blue);
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .distance-bar {
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .distance-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #2563eb, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Flash Card Styles */
+        .flash-card {
+            perspective: 1000px;
+            height: 320px;
+        }
+        .flash-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flash-card.flipped .flash-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flash-card-front, .flash-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .flash-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Theme Toggle Styles */
+        .theme-toggle-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            backdrop-blur: 10px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-slate-100">
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle-btn w-12 h-12 bg-white/20 dark:bg-navy-800/50 border border-white/30 dark:border-navy-700/50 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-all">
+        <i id="theme-toggle-dark-icon" class="hidden fas fa-moon text-blue-300 text-xl"></i>
+        <i id="theme-toggle-light-icon" class="hidden fas fa-sun text-yellow-400 text-xl"></i>
+    </button>
+
+    <!-- Header / Hero -->
+    <header class="hero-section">
+        <div class="px-4">
+            <div class="inline-block px-4 py-1 border border-blue-400 rounded-full text-blue-300 text-sm mb-6 backdrop-blur-md">
+                대한민국 동쪽 제일 끝 섬
+            </div>
+            <h1 class="text-4xl md:text-7xl font-bold mb-6 drop-shadow-2xl">우리 땅 <span class="text-blue-400">독도</span></h1>
+            <p class="text-lg md:text-xl font-light opacity-80 max-w-2xl mx-auto mb-10 leading-relaxed">
+                민족의 역사와 숨결이 담긴 소중한 영토,<br class="hidden md:block"> 입문자를 위한 가장 현대적이고 친절한 가이드
+            </p>
+            <a href="#start" class="inline-block bg-blue-600 text-white px-10 py-4 rounded-full font-bold hover:bg-blue-700 hover:scale-105 transition-all shadow-xl">
+                가이드 시작하기 <i class="fas fa-chevron-down ml-2 text-sm"></i>
+            </a>
+        </div>
+    </header>
+
+    <main id="start" class="max-w-6xl mx-auto px-4 py-24">
+        
+        <!-- Welcome Section -->
+        <section class="mb-32 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 dark:text-white">환영합니다!</h2>
+            <div class="w-20 h-1 bg-blue-600 mx-auto mb-8 rounded-full"></div>
+            <p class="text-xl leading-relaxed text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
+                독도는 단순히 동해 끝자락의 섬이 아닙니다. 우리가 반드시 알고 지켜야 할 <span class="font-bold text-slate-900 dark:text-white">아름다운 보물섬</span>입니다. 
+                전문가와 함께 독도가 품은 놀라운 이야기들을 하나씩 탐험해 볼까요?
+            </p>
+        </section>
+
+        <!-- Interactive Tabs Navigation -->
+        <section class="bg-white dark:bg-navy-900 rounded-[2rem] shadow-2xl overflow-hidden border border-slate-100 dark:border-navy-800">
+            <nav class="flex flex-wrap bg-slate-50 dark:bg-navy-800/50">
+                <button onclick="openTab(event, 'tab1')" class="tab-btn flex-1 py-6 px-4 font-bold text-slate-400 hover:bg-white dark:hover:bg-navy-800 transition-all active-tab" id="defaultOpen">
+                    <i class="fas fa-location-dot mb-2 block text-xl"></i> 위치와 거리
+                </button>
+                <button onclick="openTab(event, 'tab2')" class="tab-btn flex-1 py-6 px-4 font-bold text-slate-400 hover:bg-white dark:hover:bg-navy-800 transition-all">
+                    <i class="fas fa-mountain-sun mb-2 block text-xl"></i> 크기와 구성
+                </button>
+                <button onclick="openTab(event, 'tab3')" class="tab-btn flex-1 py-6 px-4 font-bold text-slate-400 hover:bg-white dark:hover:bg-navy-800 transition-all">
+                    <i class="fas fa-map mb-2 block text-xl"></i> 주소와 영역
+                </button>
+                <button onclick="openTab(event, 'tab4')" class="tab-btn flex-1 py-6 px-4 font-bold text-slate-400 hover:bg-white dark:hover:bg-navy-800 transition-all">
+                    <i class="fas fa-flask-vial mb-2 block text-xl"></i> 자연과 보물
+                </button>
+            </nav>
+
+            <div class="p-8 md:p-16">
+                <!-- Tab 1: Location -->
+                <div id="tab1" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-6 gradient-text">독도는 어디에 있을까요?</h3>
+                            <p class="mb-6 text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
+                                울릉도에서는 맑은 날 독도를 직접 볼 수 있지만, 일본 오키섬에서는 아무리 날씨가 좋아도 보이지 않습니다. 
+                                <span class="text-blue-600 dark:text-blue-400 font-bold">거리상으로나 시각적으로나 독도는 명백한 우리의 생활권입니다.</span>
+                            </p>
+                        </div>
+                        <div class="space-y-8 bg-slate-50 dark:bg-navy-800 p-8 rounded-3xl">
+                            <div>
+                                <div class="flex justify-between mb-3">
+                                    <span class="font-bold text-slate-700 dark:text-slate-300">울릉도 → 독도</span>
+                                    <span class="text-blue-600 dark:text-blue-400 font-extrabold text-xl">87.4km</span>
+                                </div>
+                                <div class="distance-bar bg-slate-200 dark:bg-navy-700">
+                                    <div class="distance-fill bg-blue-600 shadow-[0_0_10px_rgba(37,99,235,0.5)]" style="width: 55%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-3">
+                                    <span class="font-bold text-slate-700 dark:text-slate-300">일본 오키섬 → 독도</span>
+                                    <span class="text-slate-400 font-bold text-xl">157.5km</span>
+                                </div>
+                                <div class="distance-bar bg-slate-200 dark:bg-navy-700">
+                                    <div class="distance-fill bg-slate-300 dark:bg-navy-600" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-400 italic">※ 울릉도에서 독도가 약 1.8배 더 가깝습니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Size -->
+                <div id="tab2" class="tab-content">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <h3 class="text-3xl font-bold mb-4 gradient-text">생각보다 든든한 독도의 크기</h3>
+                        <p class="text-slate-600 dark:text-slate-400">독도는 동도와 서도, 그리고 89개의 부속 도서로 이루어진 거대한 화산섬의 꼭대기입니다.</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="group p-8 rounded-3xl bg-gradient-to-br from-blue-50 to-white dark:from-navy-800 dark:to-navy-900 border border-blue-100 dark:border-navy-700 hover:shadow-lg transition-all shadow-sm">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-bold text-xl shadow-lg group-hover:rotate-12 transition-transform">서</div>
+                                <div class="ml-4">
+                                    <h4 class="text-2xl font-bold dark:text-white">서도</h4>
+                                    <p class="text-blue-600 dark:text-blue-400 font-medium">88,740㎡</p>
+                                </div>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">주민 숙소가 위치하여 우리 국민의 따뜻한 삶이 깃든 평화로운 터전이며, 비상 식수원인 '물골'이 있습니다.</p>
+                        </div>
+                        <div class="group p-8 rounded-3xl bg-gradient-to-br from-slate-50 to-white dark:from-navy-800 dark:to-navy-900 border border-slate-200 dark:border-navy-700 hover:shadow-lg transition-all shadow-sm">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 bg-slate-800 dark:bg-slate-700 text-white rounded-2xl flex items-center justify-center font-bold text-xl shadow-lg group-hover:rotate-12 transition-transform">동</div>
+                                <div class="ml-4">
+                                    <h4 class="text-2xl font-bold dark:text-white">동도</h4>
+                                    <p class="text-slate-500 dark:text-slate-400 font-medium">73,297㎡</p>
+                                </div>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">독도 경비대와 등대 등 주요 시설이 모여 있어 우리 영토를 수호하는 든든한 국방의 심장 역할을 합니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Address & Domain -->
+                <div id="tab3" class="tab-content text-center">
+                    <h3 class="text-3xl font-bold mb-10 gradient-text">우리 집처럼 주소가 있어요</h3>
+                    <div class="bg-slate-900 dark:bg-black text-white p-10 md:p-16 rounded-[2.5rem] shadow-2xl relative overflow-hidden mb-12">
+                        <div class="relative z-10">
+                            <h4 class="text-blue-400 font-bold tracking-widest mb-4 uppercase text-sm">Official Address</h4>
+                            <p class="text-3xl md:text-5xl font-bold mb-8">경상북도 울릉군 울릉읍 독도리</p>
+                            <div class="flex flex-wrap justify-center gap-4 text-lg opacity-80 font-light">
+                                <span class="px-4 py-2 bg-white/10 rounded-full border border-white/20">동도: 이사부길</span>
+                                <span class="px-4 py-2 bg-white/10 rounded-full border border-white/20">서도: 안용복길</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-shield-halved absolute -bottom-10 -right-10 text-[15rem] text-white/5"></i>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-blue-50 dark:bg-navy-800 p-6 rounded-2xl border border-blue-100 dark:border-navy-700">
+                            <p class="font-bold text-blue-900 dark:text-blue-300 mb-2">영토</p>
+                            <p class="text-sm text-blue-700 dark:text-blue-400 opacity-80">주권이 미치는 땅의 범위</p>
+                        </div>
+                        <div class="bg-blue-50 dark:bg-navy-800 p-6 rounded-2xl border border-blue-100 dark:border-navy-700">
+                            <p class="font-bold text-blue-900 dark:text-blue-300 mb-2">영해</p>
+                            <p class="text-sm text-blue-700 dark:text-blue-400 opacity-80">기선으로부터 12해리(22km)</p>
+                        </div>
+                        <div class="bg-blue-50 dark:bg-navy-800 p-6 rounded-2xl border border-blue-100 dark:border-navy-700">
+                            <p class="font-bold text-blue-900 dark:text-blue-300 mb-2">영공</p>
+                            <p class="text-sm text-blue-700 dark:text-blue-400 opacity-80">수직 상공의 모든 하늘</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Nature & Resources -->
+                <div id="tab4" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <div class="space-y-6">
+                            <h3 class="text-3xl font-bold gradient-text">자연과 지질의 신비</h3>
+                            <div class="bg-white dark:bg-navy-800 p-6 rounded-2xl border-l-4 border-orange-400 shadow-sm">
+                                <h5 class="font-bold text-lg mb-2 dark:text-white">화산섬의 형님</h5>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">제주도(120만년 전)보다 훨씬 앞선 약 460~250만 년 전에 태어난 형님 격 섬입니다.</p>
+                            </div>
+                            <div class="bg-white dark:bg-navy-800 p-6 rounded-2xl border-l-4 border-blue-400 shadow-sm">
+                                <h5 class="font-bold text-lg mb-2 dark:text-white">지질학적 증명</h5>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">독도는 <strong>조면암</strong>으로 구성되어 있으며, 편마암인 일본 오키섬과는 지질학적으로 아무런 관계가 없습니다.</p>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-600 to-blue-800 text-white p-10 rounded-[2.5rem] shadow-xl flex flex-col justify-center">
+                            <h4 class="text-2xl font-bold mb-6 flex items-center">
+                                <i class="fas fa-fire-flame-curved mr-3 text-orange-400"></i> 미래 에너지의 보고
+                            </h4>
+                            <p class="text-blue-100 mb-6 leading-relaxed">
+                                독도 해저에는 일명 '불타는 얼음'인 <strong>가스 하이드레이트</strong>가 막대하게 매장되어 있습니다.
+                            </p>
+                            <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-md">
+                                <p class="text-sm opacity-80 mb-1">매장 추정량</p>
+                                <p class="text-4xl font-extrabold text-white">약 6억 톤</p>
+                                <p class="text-xs mt-3 text-blue-200">* 전 국민이 30년간 사용할 수 있는 양</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- People & Anniversary -->
+        <section class="mt-40 grid md:grid-cols-3 gap-8">
+            <div class="card bg-white dark:bg-navy-900 p-10 rounded-[2rem] text-center dark:border-navy-800 shadow-md">
+                <div class="w-20 h-20 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl rotate-3">
+                    <i class="fas fa-person-military-pointing"></i>
+                </div>
+                <h4 class="font-bold text-2xl mb-4 dark:text-white">지켜온 사람들</h4>
+                <p class="text-slate-500 dark:text-slate-400 leading-relaxed text-sm">최종덕 님을 비롯한 민간인들과 독도 경비대가 지금 이 순간에도 독도를 수호하고 있습니다.</p>
+            </div>
+            <div class="card bg-white dark:bg-navy-900 p-10 rounded-[2rem] text-center border-b-8 border-blue-600 shadow-2xl scale-105 z-10 dark:border-x-navy-800 dark:border-t-navy-800">
+                <div class="w-20 h-20 bg-blue-600 text-white rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl -rotate-3">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <h4 class="font-bold text-2xl mb-4 dark:text-white">10월 25일</h4>
+                <p class="text-slate-500 dark:text-slate-400 leading-relaxed text-sm"><strong>'독도의 날'</strong>을 기억해 주세요. 고종 황제의 칙령을 통해 독도 주권을 선포한 역사적인 날입니다.</p>
+            </div>
+            <div class="card bg-white dark:bg-navy-900 p-10 rounded-[2rem] text-center dark:border-navy-800 shadow-md">
+                <div class="w-20 h-20 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-3xl flex items-center justify-center mx-auto mb-8 text-3xl rotate-3">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h4 class="font-bold text-2xl mb-4 dark:text-white">지속적인 관심</h4>
+                <p class="text-slate-500 dark:text-slate-400 leading-relaxed text-sm">영토는 주어지는 것이 아니라 우리의 관심과 사랑이 있을 때 비로소 굳건해집니다.</p>
+            </div>
+        </section>
+
+        <!-- Flash Cards Section -->
+        <section class="mt-40">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">독도 핵심 지식 카드</h2>
+                <p class="text-slate-500 dark:text-slate-400">카드를 클릭하여 독도의 숨겨진 사실을 확인해보세요!</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="flash-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flash-card-inner">
+                        <div class="flash-card-front bg-blue-600 text-white shadow-xl">
+                            <i class="fas fa-scroll text-4xl mb-4 opacity-80"></i>
+                            <h5 class="text-xl font-bold">역사적 기록</h5>
+                            <p class="text-sm mt-2 opacity-70">첫 기록은 언제일까요?</p>
+                        </div>
+                        <div class="flash-card-back bg-white dark:bg-navy-900 border-2 border-blue-600 dark:text-white shadow-xl">
+                            <h5 class="text-blue-600 dark:text-blue-400 font-bold mb-4">삼국사기 (512년)</h5>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                신라 지증왕 때 이사부가 우산국을 정벌하며 독도는 우리 역사에 처음 등장했습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flash-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flash-card-inner">
+                        <div class="flash-card-front bg-teal-600 text-white shadow-xl">
+                            <i class="fas fa-seedling text-4xl mb-4 opacity-80"></i>
+                            <h5 class="text-xl font-bold">천연기념물</h5>
+                            <p class="text-sm mt-2 opacity-70">독도 전체가 보물?</p>
+                        </div>
+                        <div class="flash-card-back bg-white dark:bg-navy-900 border-2 border-teal-600 dark:text-white shadow-xl">
+                            <h5 class="text-teal-600 dark:text-teal-400 font-bold mb-4">천연보호구역 제336호</h5>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                독도는 섬 자체가 거대한 자연 박물관으로, 1982년에 천연보호구역으로 지정되었습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flash-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flash-card-inner">
+                        <div class="flash-card-front bg-indigo-600 text-white shadow-xl">
+                            <i class="fas fa-tags text-4xl mb-4 opacity-80"></i>
+                            <h5 class="text-xl font-bold">과거의 이름</h5>
+                            <p class="text-sm mt-2 opacity-70">어떻게 불렸을까요?</p>
+                        </div>
+                        <div class="flash-card-back bg-white dark:bg-navy-900 border-2 border-indigo-600 dark:text-white shadow-xl">
+                            <h5 class="text-indigo-600 dark:text-indigo-400 font-bold mb-4">우산도, 삼봉도...</h5>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                우산도, 삼봉도, 가지도, 석도로 불리다 1900년대부터 '독도'라는 이름이 정착되었습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="flash-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flash-card-inner">
+                        <div class="flash-card-front bg-orange-600 text-white shadow-xl">
+                            <i class="fas fa-anchor text-4xl mb-4 opacity-80"></i>
+                            <h5 class="text-xl font-bold">첫 주민</h5>
+                            <p class="text-sm mt-2 opacity-70">누가 처음 살았을까요?</p>
+                        </div>
+                        <div class="flash-card-back bg-white dark:bg-navy-900 border-2 border-orange-600 dark:text-white shadow-xl">
+                            <h5 class="text-orange-600 dark:text-orange-400 font-bold mb-4">최종덕 (1965년)</h5>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                1965년 고 최종덕 님이 처음으로 거주를 시작하며 실효적 지배를 공고히 했습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Call to Action -->
+        <section class="mt-24 relative overflow-hidden bg-slate-900 dark:bg-black rounded-[3.5rem] p-12 md:p-24 text-center">
+            <div class="relative z-10">
+                <h2 class="text-3xl md:text-5xl font-bold mb-8 text-white">여러분의 마음속에 독도를 담아주세요</h2>
+                <p class="text-blue-300 text-lg md:text-xl mb-12 max-w-2xl mx-auto opacity-80">
+                    오늘 배운 독도의 지리적, 과학적 진실이 여러분에게 작은 울림이 되었기를 바랍니다.
+                </p>
+                <button onclick="copyToClipboard()" class="bg-blue-600 text-white px-12 py-5 rounded-full font-bold hover:bg-blue-500 hover:scale-105 transition-all shadow-2xl flex items-center mx-auto">
+                    <i class="fas fa-share-nodes mr-3"></i> 가이드 정보 공유하기
+                </button>
+            </div>
+            <!-- Decorative Elements -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-blue-600/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full translate-x-1/3 translate-y-1/3 blur-3xl"></div>
+            
+            <div id="share-toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-8 py-3 rounded-full text-sm font-bold opacity-0 transition-all pointer-events-none shadow-2xl">
+                링크가 클립보드에 복사되었습니다!
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white dark:bg-navy-950 border-t border-slate-200 dark:border-navy-900 py-16 text-center text-slate-400 px-4">
+        <div class="max-w-xs mx-auto mb-6 flex justify-around text-xl">
+            <i class="fab fa-facebook-f hover:text-blue-600 cursor-pointer transition-colors"></i>
+            <i class="fab fa-instagram hover:text-pink-500 cursor-pointer transition-colors"></i>
+            <i class="fab fa-youtube hover:text-red-600 cursor-pointer transition-colors"></i>
+        </div>
+        <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">대한민국 경상북도 울릉군 울릉읍 독도리</p>
+        <p class="text-xs">&copy; 2024 독도 인터랙티브 가이드. Dokdo is Korean Territory.</p>
+    </footer>
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // Check for saved theme or system preference
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            if (lightIcon) lightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            if (darkIcon) darkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            darkIcon.classList.toggle('hidden');
+            lightIcon.classList.toggle('hidden');
+
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+        });
+
+        // Tab Logic
+        function openTab(evt, tabName) {
+            const tabcontent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            const tablinks = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active-tab", "text-blue-600", "dark:text-blue-400", "dark:bg-navy-800");
+                tablinks[i].classList.add("text-slate-400");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active-tab", "text-blue-600", "dark:text-blue-400", "dark:bg-navy-800");
+            evt.currentTarget.classList.remove("text-slate-400");
+        }
+
+        document.getElementById("defaultOpen").click();
+
+        function copyToClipboard() {
+            const el = document.createElement('textarea');
+            el.value = window.location.href;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            const toast = document.getElementById('share-toast');
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(-50%) translateY(-20px)';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(0)';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
